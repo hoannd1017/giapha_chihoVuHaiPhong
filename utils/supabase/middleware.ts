@@ -3,15 +3,19 @@ import { type NextRequest, NextResponse } from "next/server";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+const publicPaths = ["/", "/about", "/setup", "/missing-db-config"];
 
 export async function updateSession(request: NextRequest) {
-  // If env vars are missing, we cannot create a supabase client
   if (!supabaseUrl || !supabaseKey) {
     if (request.nextUrl.pathname !== "/missing-db-config") {
       const url = request.nextUrl.clone();
       url.pathname = "/missing-db-config";
       return NextResponse.redirect(url);
     }
+    return NextResponse.next({ request });
+  }
+
+  if (publicPaths.includes(request.nextUrl.pathname)) {
     return NextResponse.next({ request });
   }
 
@@ -34,56 +38,45 @@ export async function updateSession(request: NextRequest) {
         cookiesToSet.forEach(({ name, value, options }) =>
           supabaseResponse.cookies.set(name, value, options),
         );
+        if (cookiesToSet.length > 0) {
+          supabaseResponse.headers.set(
+            "Cache-Control",
+            "private, no-store, max-age=0, must-revalidate",
+          );
+        }
       },
     },
   });
-
-  // Do not run code between createServerClient and
-  // supabase.auth.getUser(). A simple mistake could make it very hard to debug
-  // issues with cross-browser cookies across mobile browsers.
-  // https://supabase.com/docs/guides/auth/server-side/nextjs
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Protected routes
-  const protectedPaths = ["/dashboard"];
-  const isProtectedPath = protectedPaths.some((path) =>
-    request.nextUrl.pathname.startsWith(path),
-  );
+  const withAuthCookies = (response: NextResponse) => {
+    const authCookies = supabaseResponse.cookies.getAll();
+    if (authCookies.length > 0) {
+      authCookies.forEach((cookie) => response.cookies.set(cookie));
+      response.headers.set(
+        "Cache-Control",
+        "private, no-store, max-age=0, must-revalidate",
+      );
+    }
+    return response;
+  };
 
+  const isProtectedPath = request.nextUrl.pathname.startsWith("/dashboard");
   const isLoginPage = request.nextUrl.pathname.startsWith("/login");
 
-  // Check if DB schema is initialized by checking if profiles table exists
-  if (isProtectedPath || isLoginPage) {
-    const { error: profileError } = await supabase
-      .from("profiles")
-      .select("id")
-      .limit(1);
-
-    if (
-      profileError &&
-      (profileError.code === "PGRST205" || profileError.code === "42P01")
-    ) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/setup";
-      return NextResponse.redirect(url);
-    }
-  }
-
   if (isProtectedPath && !user) {
-    // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    return NextResponse.redirect(url);
+    return withAuthCookies(NextResponse.redirect(url));
   }
 
-  // Redirect users who are already logged in away from the login page
   if (isLoginPage && user) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
+    return withAuthCookies(NextResponse.redirect(url));
   }
 
   return supabaseResponse;

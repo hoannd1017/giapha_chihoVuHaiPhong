@@ -4,7 +4,7 @@ import DashboardHeader from "@/components/DashboardHeader";
 import Footer from "@/components/Footer";
 import LogoutButton from "@/components/LogoutButton";
 import { UserProvider } from "@/components/UserProvider";
-import { getProfile, getUser } from "@/utils/supabase/queries";
+import { getProfileResult, getUser } from "@/utils/supabase/queries";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import React from "react";
@@ -20,7 +20,14 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
-  const profile = await getProfile(user.id);
+  const { profile, error: profileError } = await getProfileResult(user.id);
+
+  if (
+    profileError &&
+    (profileError.code === "PGRST205" || profileError.code === "42P01")
+  ) {
+    redirect("/setup");
+  }
 
   if (!profile?.is_active) {
     return (

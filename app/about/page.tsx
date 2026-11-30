@@ -82,27 +82,37 @@ export default function AboutPage() {
               </div>
 
               <div className="mt-8 mb-4 border-t border-stone-100 pt-8 flex items-center gap-3">
-                <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
+                <div className="p-2.5 bg-amber-100/50 text-amber-700 rounded-xl">
                   <MapPin className="size-5" />
                 </div>
-                <h2 className="text-xl font-bold text-stone-900">Vị trí chi họ</h2>
+                <h2 className="text-xl font-bold text-stone-900">
+                  Vị trí chi họ
+                </h2>
               </div>
 
-              <div className="bg-stone-50 border border-stone-200/60 rounded-2xl p-4 sm:p-6 mb-8">
-                <p className="text-stone-600 text-[14.5px] leading-relaxed mb-4">
-                  <strong className="text-stone-800">Nhà thờ chi họ VŨ</strong> — Khu Xi măng
-                  Thượng Lý, phường Thượng Lý, quận Hồng Bàng, TP Hải Phòng.
-                </p>
-                <div className="rounded-xl overflow-hidden border border-stone-200 shadow-sm">
-                  <iframe
-                    src="https://www.google.com/maps?q=Xi%20m%C4%83ng%20Th%C6%B0%E1%BB%A3ng%20L%C3%BD%2C%20H%E1%BA%A3i%20Ph%C3%B2ng&z=15&output=embed"
-                    title="Google Map - Xi măng Thượng Lý, Hải Phòng"
-                    className="w-full h-[350px] sm:h-[420px] border-0"
-                    loading="lazy"
-                    allowFullScreen
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
+              <p className="text-stone-600 leading-relaxed text-[15px] mb-4">
+                Chi họ Vũ tại khu Thượng Lý - đường Xi Măng, quận Lê Chân, TP
+                Hải Phòng.
+              </p>
+
+              <div className="overflow-hidden rounded-2xl border border-stone-200 shadow-sm bg-white mb-8">
+                <iframe
+                  title="Bản đồ Thượng Lý - Xi Măng - Hải Phòng"
+                  src="https://www.google.com/maps?q=%C4%90%C6%B0%E1%BB%9Dng+Xi+M%C4%83ng,+Th%C6%B0%E1%BB%A3ng+L%C3%BD,+L%C3%AA+Ch%C3%A2n,+H%E1%BA%A3i+Ph%C3%B2ng&hl=vi&z=15&output=embed"
+                  className="w-full h-[320px] sm:h-[380px] block"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=%C4%90%C6%B0%E1%BB%9Dng+Xi+M%C4%83ng,+Th%C6%B0%E1%BB%A3ng+L%C3%BD,+L%C3%AA+Ch%C3%A2n,+H%E1%BA%A3i+Ph%C3%B2ng"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 text-[13px] font-semibold text-amber-700 hover:text-amber-600 hover:bg-stone-50 border-t border-stone-100 transition-colors"
+                >
+                  <MapPin className="size-3.5" />
+                  Mở trong Google Maps
+                </a>
               </div>
 
               <div className="mt-8 mb-4 border-t border-stone-100 pt-8 flex items-center gap-3">

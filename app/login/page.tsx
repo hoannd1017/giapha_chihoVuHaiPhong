@@ -24,14 +24,16 @@ export default function LoginPage() {
   const [isDemo, setIsDemo] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const hostname = window.location.hostname;
-      if (hostname === config.demoDomain) {
-        setIsDemo(true);
-        setEmail("tvsammedia@gmail.com");
-        setPassword("12345");
-      }
-    }
+    if (typeof window === "undefined") return;
+    if (window.location.hostname !== config.demoDomain) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setIsDemo(true);
+      setEmail("tvsammedia@gmail.com");
+      setPassword("12345");
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const router = useRouter();
@@ -58,7 +60,6 @@ export default function LoginPage() {
           setError(error.message);
         } else {
           router.push("/dashboard");
-          router.refresh();
         }
       } else {
         if (password !== confirmPassword) {

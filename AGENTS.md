@@ -6,7 +6,21 @@ For any UI work, follow @DESIGN.md strictly. Don't invent new tokens.
 ## Ngôn ngữ terminal
 - Luôn dùng tiếng Việt trong mọi tương tác và output trên terminal.
 
-## TRIỂN KHAI LOCAL WEB – giapha_chihoPhamThanhGiang
+## GitHub (bắt buộc cho repo này)
+- Repository: `hoannd1017/giapha_chihoVuHaiPhong`.
+- Mọi thao tác Git/GitHub từ thư mục này phải tự dùng tài khoản `hoannd1017`; không dùng tài khoản khác.
+- `origin` phải là `https://github.com/hoannd1017/giapha_chihoVuHaiPhong.git`. Nếu khác, đặt lại:
+  ```powershell
+  git remote set-url origin https://github.com/hoannd1017/giapha_chihoVuHaiPhong.git
+  ```
+- Nếu dùng GitHub CLI, đảm bảo đang dùng tài khoản `hoannd1017`:
+  ```powershell
+  gh auth switch --user hoannd1017
+  gh api user --jq .login
+  ```
+- Không tự commit/push khi người dùng chưa yêu cầu.
+
+## TRIỂN KHAI LOCAL WEB – giapha_chihoVuHaiPhong
 
 Mục tiêu: chạy được web Gia Phả OS (Next.js 16 + TypeScript) local, kết nối Supabase để có đầy đủ chức năng đăng ký/đăng nhập, phân quyền và lưu trữ dữ liệu gia phả.
 
@@ -19,17 +33,16 @@ Mục tiêu: chạy được web Gia Phả OS (Next.js 16 + TypeScript) local, k
 > Repo này dùng `bun.lock` nên ưu tiên `bun` thay vì `npm/yarn/pnpm`.
 
 ### 2) Chọn thư mục làm việc
-Không đặt trong cùng repo `kanposvn`. Tạo thư mục riêng bên cạnh:
+Không đặt trong cùng repo `kanposvn`. Dùng riêng thư mục:
+`D:\SHARED_DELL_XPS\bag_sony_10\sampledart\demo_code\giapha_chihoVuHaiPhong`
 
 ```powershell
-cd F:\SHARED_HP_OLD\bag_sony_10\sampledart\demo_code\
-mkdir giapha-web
-cd giapha-web
+cd D:\SHARED_DELL_XPS\bag_sony_10\sampledart\demo_code\
 ```
 
 ### 3) Clone source code
 ```powershell
-git clone https://github.com/hoannd1017/giapha_chihoPhamThanhGiang.git .
+git clone https://github.com/hoannd1017/giapha_chihoVuHaiPhong.git .
 ```
 
 Kiểm tra nhanh:
@@ -110,7 +123,7 @@ Có sẵn `Dockerfile` + `docker-compose.yml`. Tạo `.env.local` đầy đủ t
 ```powershell
 docker compose up --build
 ```
-Truy cập `http://localhost:3000`
+Truy cập [http://localhost:3000](http://localhost:3000)
 
 ### 12) Troubleshooting nhanh
 | Lỗi | Nguyên nhân | Cách fix |
