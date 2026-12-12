@@ -8,6 +8,7 @@ For any UI work, follow @DESIGN.md strictly. Don't invent new tokens.
 
 ## GitHub (bắt buộc cho repo này)
 - Repository: `hoannd1017/giapha_chihoVuHaiPhong`.
+- Dùng chung tài khoản GitHub `hoannd1017` với project `giapha_chihoPhamThanhGiang` (`D:\SHARED_DELL_XPS\bag_sony_10\sampledart\demo_code\giapha_chihoPhamThanhGiang`).
 - Mọi thao tác Git/GitHub từ thư mục này phải tự dùng tài khoản `hoannd1017`; không dùng tài khoản khác.
 - `origin` phải là `https://github.com/hoannd1017/giapha_chihoVuHaiPhong.git`. Nếu khác, đặt lại:
   ```powershell
